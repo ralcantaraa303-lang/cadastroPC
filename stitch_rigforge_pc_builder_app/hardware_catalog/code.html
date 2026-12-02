@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RigForge — Hardware Catalog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#0B0D11',
+        'dark-slate': '#151922',
+        'neon-cyan': '#00F0FF',
+        'electric-purple': '#8A2BE2',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#8A2BE2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#2C0051',
+        'on-secondary-container': '#EFDBFF',
+        'surface': '#0B0D11',
+        'on-surface': '#EEF0FD',
+        'surface-container': '#151922',
+        'on-surface-container': '#EEF0FD',
+        'surface-container-high': '#1E2431',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#434751',
+        'outline-variant': '#2C303A',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'error': '#FF3366',
+        'on-error': '#1A0007',
+        'error-container': '#400011',
+        'on-error-container': '#FFD9DC',
+        'warning': '#F59E0B',
+        'on-warning': '#241400',
+        'warning-container': '#3B2200',
+        'on-warning-container': '#FCD34D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Ubuntu:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes rigforge-shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+    .skeleton-shimmer {
+      background: linear-gradient(90deg, #151922 25%, #1E2431 50%, #151922 75%);
+      background-size: 200% 100%;
+      animation: rigforge-shimmer 1.6s infinite linear;
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col pb-28 relative border-x border-outline-variant/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Header with Safe Area -->
+    <header style="padding-top: max(8px, env(safe-area-inset-top));" class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-sm min-h-11">
+        <div class="w-9 h-9 rounded bg-primary-container border border-primary/60 flex items-center justify-center shadow-[0_0_12px_rgba(0,240,255,0.2)]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 7L12 3L20 7V17L12 21L4 17V7Z" stroke="#00F0FF" stroke-width="2" stroke-linejoin="miter"></path>
+            <path d="M12 12L20 7M12 12V21M12 12L4 7" stroke="#8A2BE2" stroke-width="1.75"></path>
+          </svg>
+        </div>
+        <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface tracking-tight">RigForge</span>
+      </div>
+
+      <!-- PT | EN Segmented Language Toggle Pill (44x44px touch targets) -->
+      <div role="group" aria-label="Language toggle" class="inline-flex items-center p-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+        <button type="button" data-lang-btn="pt" class="min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm text-on-surface-variant transition-colors duration-state-change">
+          <span data-design-text-token="mono-sm">PT</span>
+        </button>
+        <button type="button" data-lang-btn="en" aria-pressed="true" class="min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change">
+          <span data-design-text-token="mono-sm">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+
+      <!-- Search Bar -->
+      <section aria-label="Hardware search">
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" onsubmit="return false;" class="w-full flex items-center gap-gutter-sm pl-gutter-md pr-gutter-xs py-gutter-xs rounded-md bg-surface-container border border-primary/50 shadow-[0_0_14px_rgba(0,240,255,0.14)] focus-within:border-primary focus-within:shadow-[0_0_18px_rgba(0,240,255,0.28)] transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-primary" style="font-size: 20px;" aria-hidden="true">search</span>
+          <input id="catalog-search" type="search" aria-label="Search hardware components" data-placeholder-en="Search CPUs, GPUs, AM5, 850W..." data-placeholder-pt="Buscar CPUs, GPUs, AM5, 850W..." placeholder="Search CPUs, GPUs, AM5, 850W..." class="w-full min-h-11 bg-transparent border-0 p-0 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          <button type="button" aria-label="Filter hardware" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change shrink-0">
+            <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">tune</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- Horizontal Scrollable Category Pills (44px min height, nowrap) -->
+      <section aria-label="Hardware categories" class="-mx-gutter-lg px-gutter-lg overflow-x-auto no-scrollbar">
+        <div class="flex items-center gap-gutter-sm w-max">
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" data-category="all" type="button" aria-pressed="true" class="cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-md whitespace-nowrap shrink-0 shadow-[0_0_10px_rgba(0,240,255,0.18)]">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">apps</span>
+            <span data-design-text-token="label-md" data-i18n-en="All" data-i18n-pt="Todos">All</span>
+          </button>
+
+          <button data-component-id="chip-filter-mobo" data-component-type="chip" data-component-variant="filter" data-category="mobo" type="button" aria-pressed="false" class="cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md whitespace-nowrap shrink-0 hover:border-outline hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">developer_board</span>
+            <span data-design-text-token="label-md" data-i18n-en="Motherboards" data-i18n-pt="Placas-Mãe">Motherboards</span>
+          </button>
+
+          <button data-component-id="chip-filter-cpu" data-component-type="chip" data-component-variant="filter" data-category="cpu" type="button" aria-pressed="false" class="cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md whitespace-nowrap shrink-0 hover:border-outline hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">memory</span>
+            <span data-design-text-token="label-md" data-i18n-en="CPUs" data-i18n-pt="CPUs">CPUs</span>
+          </button>
+
+          <button data-component-id="chip-filter-gpu" data-component-type="chip" data-component-variant="filter" data-category="gpu" type="button" aria-pressed="false" class="cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md whitespace-nowrap shrink-0 hover:border-outline hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">videogame_asset</span>
+            <span data-design-text-token="label-md" data-i18n-en="GPUs" data-i18n-pt="GPUs">GPUs</span>
+          </button>
+
+          <button data-component-id="chip-filter-ram" data-component-type="chip" data-component-variant="filter" data-category="ram" type="button" aria-pressed="false" class="cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md whitespace-nowrap shrink-0 hover:border-outline hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">straighten</span>
+            <span data-design-text-token="label-md" data-i18n-en="RAM" data-i18n-pt="RAM">RAM</span>
+          </button>
+
+          <button data-component-id="chip-filter-storage" data-component-type="chip" data-component-variant="filter" data-category="storage" type="button" aria-pressed="false" class="cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md whitespace-nowrap shrink-0 hover:border-outline hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">hard_drive</span>
+            <span data-design-text-token="label-md" data-i18n-en="Storage" data-i18n-pt="Armazenamento">Storage</span>
+          </button>
+
+          <button data-component-id="chip-filter-psu" data-component-type="chip" data-component-variant="filter" data-category="psu" type="button" aria-pressed="false" class="cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md whitespace-nowrap shrink-0 hover:border-outline hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined" style="font-size: 16px;" aria-hidden="true">bolt</span>
+            <span data-design-text-token="label-md" data-i18n-en="PSUs" data-i18n-pt="Fontes">PSUs</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Section Header -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface" data-i18n-en="Featured Hardware" data-i18n-pt="Hardware em Destaque">Featured Hardware</h1>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums whitespace-nowrap" data-i18n-en="Live API • 6" data-i18n-pt="API Ao Vivo • 6">Live API • 6</span>
+      </div>
+
+      <!-- Hardware Cards Grid -->
+      <section aria-label="Hardware catalog items" class="grid grid-cols-1 gap-gutter-md">
+
+        <!-- Card 1: CPU -->
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-item-cat="cpu" class="hw-card rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary/60">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAh-hsWbwwW-hNL3CujejiZYxjoSpGYtDjxeBERAHf5Ufaahnn2RZ04X4GdEH-pW36MuyqCUzZz6mkuSGRr_7k4i_UZQal5rNpq97Me5COv8a2fiiKrz6BaajywLhWFrbxZ-WdIhDPGQIslnew0a7zMM1-JIzGWkny4VWpJvk_vNgI1vJBY2UjDiJLldBwFPy_xQomDp2BV5JmDHGO5gijTeUTW2EB8q8DbCzNCjLXsqE_tp2VQEtNbVJ0" alt="AMD Ryzen 9 9950X processor" class="w-24 h-20 object-cover rounded bg-surface border border-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container border border-secondary/40 px-gutter-sm py-gutter-xs rounded-sm whitespace-nowrap">AMD</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">$649</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Ryzen 9 9950X</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">AM5 • 16 Cores • 170W TDP</p>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <a href="../component-specs/ComponentSpecs.html" class="min-h-11 inline-flex items-center px-gutter-sm font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="View Specs" data-i18n-pt="Ver Specs">View Specs</span>
+            </a>
+            <button type="button" class="add-build-btn min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary/50 font-label text-label-md whitespace-nowrap hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="+ Add to Build" data-i18n-pt="+ Adicionar">+ Add to Build</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2: GPU -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-item-cat="gpu" class="hw-card rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary/60">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAfRo0eQF12_h22pYpMwLVwUkpietoBjJeyQOjFfBq1LC8sbNsM4JLY-KgcfH8skHKY0nCSgkTXzSCHFz9PhdqzpA8vQAaXziF3THhVTXUq72od4pM6Cm2UuQ6yMiuLGTZlXJzVfvQp3jGHTmUgtGl9waiQOVXwSioH-uynhu3I4o-ukgoiXIIA-7NSpdZqRvqTwM3jIUHfLK4HJa1zKRkzCC9UCdOSzS7m1edK9pOwRNkIoIvrvlKpiSNXU_c" alt="NVIDIA GeForce RTX 4080 Super graphics card" class="w-24 h-20 object-cover rounded bg-surface border border-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container border border-secondary/40 px-gutter-sm py-gutter-xs rounded-sm whitespace-nowrap">NVIDIA</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">$999</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">GeForce RTX 4080 Super</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">16GB GDDR6X • PCIe 4.0 • 320W</p>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <a href="../component-specs/ComponentSpecs.html" class="min-h-11 inline-flex items-center px-gutter-sm font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="View Specs" data-i18n-pt="Ver Specs">View Specs</span>
+            </a>
+            <button type="button" class="add-build-btn min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary/50 font-label text-label-md whitespace-nowrap hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="+ Add to Build" data-i18n-pt="+ Adicionar">+ Add to Build</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3: Motherboard -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-item-cat="mobo" class="hw-card rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary/60">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrA321EaypVFMfvqgbNlVVBG7FpWNjyM5TjHoRQ6wn0L551c9uC5gRdWEM2P7hoE2rlnC17zBK6UYZtLd9gfeMJAr0JJ2EvYcBVIaGIxCnsKbMT0bT7pY4PLfcpjExY2bvDdJuwntsYyP2_DqbWiFjcFvbQ4GXYI4cEx8Ojvk3UyDomriyENOL_LuM_bElp3CDHms0n-f2LteUEgh2k4_DKL-iLQT7Tq8mD7hRZekMhyS2FMwqLjrykMWts" alt="ASUS ROG Crosshair X870E Hero motherboard" class="w-24 h-20 object-cover rounded bg-surface border border-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container border border-secondary/40 px-gutter-sm py-gutter-xs rounded-sm whitespace-nowrap">ASUS ROG</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">$699</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Crosshair X870E Hero</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">AM5 • ATX • DDR5 • PCIe 5.0</p>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <a href="../component-specs/ComponentSpecs.html" class="min-h-11 inline-flex items-center px-gutter-sm font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="View Specs" data-i18n-pt="Ver Specs">View Specs</span>
+            </a>
+            <button type="button" class="add-build-btn min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary/50 font-label text-label-md whitespace-nowrap hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="+ Add to Build" data-i18n-pt="+ Adicionar">+ Add to Build</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 4: RAM -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-item-cat="ram" class="hw-card rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md transition-colors duration-state-change hover:border-primary/60">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBxug8ndvCXY5agdpIyOSD7UzKVDX39cMzpEEKMHfvmXfCE7oTEP1ryoG2T_R_OLykPya5usiWqAFtIEdMStL8pT2Un65qwoqwbSh-A_VPujFxjWH2SIcBaYG-UVBYdBCOOm0MdMyuQ4o3OehQrcxPZyZ_RpN5E14uBnUOZkzjr9R_8yNpivLjUOcYaEq9A--Mvys_x2icaimV_ocjqEWS-OqCPRP5yXztViyr04BNwqLTP-cIh779IbQcW" alt="G.SKILL Trident Z5 Neo DDR5 memory" class="w-24 h-20 object-cover rounded bg-surface border border-outline-variant shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm bg-secondary-container text-on-secondary-container border border-secondary/40 px-gutter-sm py-gutter-xs rounded-sm whitespace-nowrap">G.SKILL</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">$124</span>
+              </div>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface text-balance">Trident Z5 Neo 32GB</h2>
+              <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">DDR5-6000 • CL30 • 2x16GB</p>
+            </div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between gap-gutter-sm">
+            <a href="../component-specs/ComponentSpecs.html" class="min-h-11 inline-flex items-center px-gutter-sm font-label text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="View Specs" data-i18n-pt="Ver Specs">View Specs</span>
+            </a>
+            <button type="button" class="add-build-btn min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary-container text-on-primary-container border border-primary/50 font-label text-label-md whitespace-nowrap hover:bg-primary hover:text-on-primary transition-colors duration-state-change">
+              <span data-design-text-token="label-md" data-i18n-en="+ Add to Build" data-i18n-pt="+ Adicionar">+ Add to Build</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Skeleton Shimmer Loading Cards (Online API Fetching State) -->
+        <div class="flex items-center justify-between pt-gutter-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant" data-i18n-en="Syncing live hardware feed..." data-i18n-pt="Sincronizando catálogo online...">Syncing live hardware feed...</span>
+          <span class="material-symbols-outlined text-primary" style="font-size: 16px;" aria-hidden="true">sync</span>
+        </div>
+
+        <article aria-busy="true" aria-label="Loading hardware component" class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-24 h-20 rounded skeleton-shimmer border border-outline-variant shrink-0"></div>
+            <div class="flex-1 flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <div class="w-14 h-4 rounded-sm skeleton-shimmer"></div>
+                <div class="w-12 h-4 rounded-sm skeleton-shimmer"></div>
+              </div>
+              <div class="w-3/4 h-5 rounded-sm skeleton-shimmer"></div>
+              <div class="w-2/3 h-4 rounded-sm skeleton-shimmer"></div>
+            </div>
+          </div>
+          <div class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <div class="w-20 h-6 rounded-sm skeleton-shimmer"></div>
+            <div class="w-28 h-9 rounded skeleton-shimmer"></div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar with Safe Area & Flexible Bilingual Labels -->
+    <nav aria-label="Primary navigation" style="padding-bottom: max(8px, env(safe-area-inset-bottom));" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-container border-t border-outline-variant min-h-16 pt-gutter-xs px-gutter-xs grid grid-cols-4 items-center">
+      <a href="../hardware-catalog/HardwareCatalog.html" aria-current="page" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-primary px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px; font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">grid_view</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="Catalog" data-i18n-pt="Catálogo">Catalog</span>
+      </a>
+      <a href="../pc-builder/PCBuilder.html" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">build</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="PC Builder" data-i18n-pt="Montar PC">PC Builder</span>
+      </a>
+      <a href="../saved-rigs/SavedRigs.html" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bookmark</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="Saved Rigs" data-i18n-pt="Builds Salvas">Saved Rigs</span>
+      </a>
+      <a href="../compare/Compare.html" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">compare_arrows</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="Compare" data-i18n-pt="Comparar">Compare</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const langBtns = document.querySelectorAll('[data-lang-btn]');
+      const searchInput = document.getElementById('catalog-search');
+      function setLang(lang) {
+        langBtns.forEach(btn => {
+          const active = btn.getAttribute('data-lang-btn') === lang;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change'
+            : 'min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm text-on-surface-variant transition-colors duration-state-change';
+        });
+        document.querySelectorAll('[data-i18n-en]').forEach(el => {
+          el.textContent = el.getAttribute(lang === 'pt' ? 'data-i18n-pt' : 'data-i18n-en');
+        });
+        if (searchInput) {
+          searchInput.placeholder = searchInput.getAttribute(lang === 'pt' ? 'data-placeholder-pt' : 'data-placeholder-en');
+        }
+      }
+      langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang-btn'))));
+
+      const catPills = document.querySelectorAll('.cat-pill');
+      const cards = document.querySelectorAll('.hw-card');
+      catPills.forEach(pill => {
+        pill.addEventListener('click', () => {
+          const cat = pill.getAttribute('data-category');
+          catPills.forEach(p => {
+            const isSel = p === pill;
+            p.setAttribute('aria-pressed', isSel ? 'true' : 'false');
+            p.className = isSel
+              ? 'cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-primary-container border border-primary text-on-primary-container font-label text-label-md whitespace-nowrap shrink-0 shadow-[0_0_10px_rgba(0,240,255,0.18)]'
+              : 'cat-pill min-h-11 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded-full bg-surface-container border border-outline-variant text-on-surface-variant font-label text-label-md whitespace-nowrap shrink-0 hover:border-outline hover:text-on-surface transition-colors duration-state-change';
+          });
+          cards.forEach(card => {
+            card.classList.toggle('hidden', cat !== 'all' && card.getAttribute('data-item-cat') !== cat);
+          });
+        });
+      });
+
+      document.querySelectorAll('.add-build-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const span = btn.querySelector('span');
+          span.textContent = '✓ Added';
+          btn.classList.remove('bg-primary-container', 'text-on-primary-container');
+          btn.classList.add('bg-success-container', 'text-on-success-container', 'border-success/60');
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

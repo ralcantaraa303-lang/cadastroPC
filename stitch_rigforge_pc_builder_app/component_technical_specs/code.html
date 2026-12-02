@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>RigForge — Component Technical Specs</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'obsidian': '#0B0D11',
+        'dark-slate': '#151922',
+        'neon-cyan': '#00F0FF',
+        'electric-purple': '#8A2BE2',
+        'primary': '#00F0FF',
+        'on-primary': '#002022',
+        'primary-container': '#00363A',
+        'on-primary-container': '#7DF4FF',
+        'secondary': '#8A2BE2',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#2C0051',
+        'on-secondary-container': '#EFDBFF',
+        'surface': '#0B0D11',
+        'on-surface': '#EEF0FD',
+        'surface-container': '#151922',
+        'on-surface-container': '#EEF0FD',
+        'surface-container-high': '#1E2431',
+        'on-surface-variant': '#A8ABB7',
+        'outline': '#434751',
+        'outline-variant': '#2C303A',
+        'success': '#10B981',
+        'on-success': '#002113',
+        'success-container': '#003824',
+        'on-success-container': '#6FFBBE',
+        'error': '#FF3366',
+        'on-error': '#1A0007',
+        'error-container': '#400011',
+        'on-error-container': '#FFD9DC',
+        'warning': '#F59E0B',
+        'on-warning': '#241400',
+        'warning-container': '#3B2200',
+        'on-warning-container': '#FCD34D',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Ubuntu"', 'sans-serif'],
+        'label': ['"Ubuntu"', 'sans-serif'],
+        'mono': ['"Space Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.25px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&amp;family=Ubuntu:wght@400;500&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col pb-28 relative border-x border-outline-variant/40" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Top Bar with Safe Area & 44x44px Touch Targets -->
+    <header style="padding-top: max(8px, env(safe-area-inset-top));" class="sticky top-0 z-30 bg-surface border-b border-outline-variant px-gutter-lg pb-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../hardware-catalog/HardwareCatalog.html" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Back to catalog" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">arrow_back</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface whitespace-nowrap" data-i18n-en="Specs" data-i18n-pt="Specs">Specs</span>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm">
+        <!-- PT | EN Segmented Language Toggle Pill (44x44px touch targets) -->
+        <div role="group" aria-label="Language toggle" class="inline-flex items-center p-gutter-xs rounded-full bg-surface-container border border-outline-variant">
+          <button type="button" data-lang-btn="pt" class="min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm text-on-surface-variant transition-colors duration-state-change">
+            <span data-design-text-token="mono-sm">PT</span>
+          </button>
+          <button type="button" data-lang-btn="en" aria-pressed="true" class="min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="mono-sm">EN</span>
+          </button>
+        </div>
+
+        <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Share component specs" class="inline-flex items-center justify-center w-11 h-11 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant hover:border-primary hover:text-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">share</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-gutter-lg px-gutter-lg pt-gutter-lg">
+
+      <!-- Product Header -->
+      <section class="rounded-md bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <div class="relative rounded bg-surface border border-outline-variant overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAh-hsWbwwW-hNL3CujejiZYxjoSpGYtDjxeBERAHf5Ufaahnn2RZ04X4GdEH-pW36MuyqCUzZz6mkuSGRr_7k4i_UZQal5rNpq97Me5COv8a2fiiKrz6BaajywLhWFrbxZ-WdIhDPGQIslnew0a7zMM1-JIzGWkny4VWpJvk_vNgI1vJBY2UjDiJLldBwFPy_xQomDp2BV5JmDHGO5gijTeUTW2EB8q8DbCzNCjLXsqE_tp2VQEtNbVJ0" alt="AMD Ryzen 9 9950X high resolution render" class="w-full h-44 object-cover">
+          <span data-design-text-token="label-sm" class="absolute top-2 left-2 font-label text-label-sm bg-secondary-container text-on-secondary-container border border-secondary/50 px-gutter-sm py-gutter-xs rounded-sm whitespace-nowrap">AMD RYZEN 9000</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">AMD Ryzen 9 9950X</h1>
+            <span data-design-text-token="mono-lg" class="font-mono text-mono-lg text-primary tabular-nums">$649</span>
+          </div>
+          <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">AM5 • 16 Cores / 32 Threads • 170W TDP</p>
+        </div>
+
+        <!-- Quick Action Buttons (min-h-11 = 44px) -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="min-h-11 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label font-medium whitespace-nowrap transition-colors duration-state-change hover:opacity-90 shadow-[0_0_14px_rgba(0,240,255,0.22)]">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n-en="Add to Builder" data-i18n-pt="Adicionar">Add to Builder</span>
+          </button>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="../compare/Compare.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-surface-container-high text-on-surface border border-outline font-label font-medium whitespace-nowrap transition-colors duration-state-change hover:border-primary hover:text-primary">
+            <span class="material-symbols-outlined" style="font-size: 18px;" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg" class="text-label-lg" data-i18n-en="Compare" data-i18n-pt="Comparar">Compare</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Spec Group 1: Architecture -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n-en="Architecture" data-i18n-pt="Arquitetura">Architecture</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">ZEN 5</span>
+        </div>
+        <!-- COMPONENT: table-standard -->
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+          <table class="w-full border-collapse">
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Socket" data-i18n-pt="Soquete">Socket</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md">AM5 (LGA 1718)</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Lithography" data-i18n-pt="Litografia">Lithography</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md">TSMC 4nm FinFET</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Cores / Threads" data-i18n-pt="Núcleos / Threads">Cores / Threads</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">16C / 32T</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="L3 Cache" data-i18n-pt="Cache L3">L3 Cache</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">64 MB</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Spec Group 2: Clocks -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n-en="Clocks" data-i18n-pt="Frequências">Clocks</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">UNLOCKED</span>
+        </div>
+        <div data-component-id="table-clocks" data-component-type="table" data-component-variant="standard" class="w-full rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+          <table class="w-full border-collapse">
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Base Clock" data-i18n-pt="Clock Base">Base Clock</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">4.3 GHz</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Max Boost Clock" data-i18n-pt="Clock Boost Máx.">Max Boost Clock</span></td>
+                <td class="text-primary text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">5.7 GHz</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Spec Group 3: Memory Support -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n-en="Memory Support" data-i18n-pt="Suporte de Memória">Memory Support</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">DUAL-CH</span>
+        </div>
+        <div data-component-id="table-memory" data-component-type="table" data-component-variant="standard" class="w-full rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+          <table class="w-full border-collapse">
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Memory Type" data-i18n-pt="Tipo de Memória">Memory Type</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md">DDR5-5600</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Max Capacity" data-i18n-pt="Capacidade Máx.">Max Capacity</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">192 GB</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="PCIe Lanes" data-i18n-pt="Pistas PCIe">PCIe Lanes</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">28x PCIe 5.0</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Spec Group 4: Thermal / Power -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface" data-i18n-en="Thermal / Power" data-i18n-pt="Térmico / Energia">Thermal / Power</h2>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary">170W TDP</span>
+        </div>
+        <div data-component-id="table-thermal" data-component-type="table" data-component-variant="standard" class="w-full rounded-md bg-surface-container border border-outline-variant overflow-hidden">
+          <table class="w-full border-collapse">
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Default TDP" data-i18n-pt="TDP Padrão">Default TDP</span></td>
+                <td class="text-primary text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">170W</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Max Temp (TjMax)" data-i18n-pt="Temp. Máx. (TjMax)">Max Temp (TjMax)</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md tabular-nums">95 °C</span></td>
+              </tr>
+              <tr class="flex items-center justify-between px-gutter-md py-gutter-sm">
+                <td class="text-on-surface-variant"><span data-design-text-token="body-sm" class="font-body text-body-sm" data-i18n-en="Recommended Cooling" data-i18n-pt="Refrigeração Rec.">Recommended Cooling</span></td>
+                <td class="text-on-surface text-right"><span data-design-text-token="mono-md" class="font-mono text-mono-md">360mm AIO</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" style="padding-bottom: max(8px, env(safe-area-inset-bottom));" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-40 bg-surface-container border-t border-outline-variant min-h-16 pt-gutter-xs px-gutter-xs grid grid-cols-4 items-center">
+      <a href="../hardware-catalog/HardwareCatalog.html" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">grid_view</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="Catalog" data-i18n-pt="Catálogo">Catalog</span>
+      </a>
+      <a href="../pc-builder/PCBuilder.html" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">build</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="PC Builder" data-i18n-pt="Montar PC">PC Builder</span>
+      </a>
+      <a href="../saved-rigs/SavedRigs.html" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">bookmark</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="Saved Rigs" data-i18n-pt="Builds Salvas">Saved Rigs</span>
+      </a>
+      <a href="../compare/Compare.html" class="min-h-11 flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface transition-colors duration-state-change px-gutter-xs">
+        <span class="material-symbols-outlined" style="font-size: 20px;" aria-hidden="true">compare_arrows</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm whitespace-nowrap" data-i18n-en="Compare" data-i18n-pt="Comparar">Compare</span>
+      </a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const langBtns = document.querySelectorAll('[data-lang-btn]');
+      function setLang(lang) {
+        langBtns.forEach(btn => {
+          const active = btn.getAttribute('data-lang-btn') === lang;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm bg-primary text-on-primary transition-colors duration-state-change'
+            : 'min-w-11 min-h-11 px-gutter-sm rounded-full inline-flex items-center justify-center font-mono text-mono-sm text-on-surface-variant transition-colors duration-state-change';
+        });
+        document.querySelectorAll('[data-i18n-en]').forEach(el => {
+          el.textContent = el.getAttribute(lang === 'pt' ? 'data-i18n-pt' : 'data-i18n-en');
+        });
+      }
+      langBtns.forEach(btn => btn.addEventListener('click', () => setLang(btn.getAttribute('data-lang-btn'))));
+    })();
+  </script>
+
+
+</body></html>

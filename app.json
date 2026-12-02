@@ -1,0 +1,46 @@
+{
+  "expo": {
+    "name": "RigForge",
+    "slug": "rigforge",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "rigforge",
+    "userInterfaceStyle": "dark",
+    "newArchEnabled": true,
+    "backgroundColor": "#0B0D11",
+    "splash": {
+      "backgroundColor": "#0B0D11",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.rigforge.app",
+      "backgroundColor": "#0B0D11"
+    },
+    "android": {
+      "package": "com.rigforge.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#0B0D11"
+      },
+      "backgroundColor": "#0B0D11"
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "static"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0B0D11"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
+
