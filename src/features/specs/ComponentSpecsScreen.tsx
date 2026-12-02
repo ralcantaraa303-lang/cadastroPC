@@ -21,7 +21,8 @@ import { NeonCard } from '@/components/NeonCard';
 import { ScreenWrapper } from '@/components/ScreenWrapper';
 import { SpecBadge } from '@/components/SpecBadge';
 import { EmptyState } from '@/components/StateViews';
-import { formatPriceUsd, getComponentSpecSections } from '@/domain/hardware';
+import { useCurrencyFormatter } from '@/domain/currency';
+import { getComponentSpecSections } from '@/domain/hardware';
 import { notifyUser, shareText } from '@/services/platformActions';
 import { useHardwareDetail } from '@/services/useHardwareCatalog';
 import { useRigStore } from '@/store/useRigStore';
@@ -33,6 +34,7 @@ export function ComponentSpecsScreen() {
   const router = useRouter();
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const { formatPrice } = useCurrencyFormatter();
 
   const { data: item, isLoading } = useHardwareDetail(id);
   const addComponentToBuild = useRigStore((s) => s.addComponentToBuild);
@@ -75,7 +77,7 @@ export function ComponentSpecsScreen() {
     if (!item) return;
     const lines = [
       `RigForge Specs — ${item.brand} ${item.name}`,
-      `${item.summarySpec} | MSRP: ${formatPriceUsd(item.priceUsd, t('common.na'))}`,
+      `${item.summarySpec} | MSRP: ${formatPrice(item.priceUsd)}`,
       '--------------------------------',
       ...sections.flatMap((section) => [
         `[${t(section.titleKey)}]`,
@@ -163,7 +165,7 @@ export function ComponentSpecsScreen() {
                     item.priceUsd > 0 ? 'text-primary' : 'text-on-surface-variant'
                   }`}
                 >
-                  {formatPriceUsd(item.priceUsd, t('common.na'))}
+                  {formatPrice(item.priceUsd)}
                 </Text>
               </View>
               <Text

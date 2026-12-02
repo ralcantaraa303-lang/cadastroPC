@@ -14,6 +14,7 @@ import {
   Sun,
   Trash2,
   User,
+  UserPlus,
 } from 'lucide-react-native';
 
 import { AppHeader } from '@/components/AppHeader';
@@ -190,17 +191,30 @@ export function SettingsScreen() {
                   </View>
                 </View>
 
-                <Pressable
-                  onPress={() => router.push('/auth')}
-                  accessibilityRole="button"
-                  style={GLOW_STYLES.cyan}
-                  className="min-h-[46px] rounded bg-primary flex-row items-center justify-center gap-2 active:opacity-85"
-                >
-                  <LogIn size={17} color={colors.onPrimary} />
-                  <Text className="font-label text-label-lg text-on-primary">
-                    {t('settings.authenticateCta')}
-                  </Text>
-                </Pressable>
+                <View className="flex-row gap-2.5">
+                  <Pressable
+                    onPress={() => router.push('/login')}
+                    accessibilityRole="button"
+                    style={GLOW_STYLES.cyan}
+                    className="flex-1 min-h-[46px] rounded bg-primary flex-row items-center justify-center gap-1.5 active:opacity-85"
+                  >
+                    <LogIn size={16} color={colors.onPrimary} />
+                    <Text className="font-label text-label-md text-on-primary">
+                      {t('auth.signInTab')}
+                    </Text>
+                  </Pressable>
+
+                  <Pressable
+                    onPress={() => router.push('/register')}
+                    accessibilityRole="button"
+                    className="flex-1 min-h-[46px] rounded bg-secondary-container border border-secondary flex-row items-center justify-center gap-1.5 active:opacity-85"
+                  >
+                    <UserPlus size={16} color={colors.onSecondaryContainer} />
+                    <Text className="font-label text-label-md text-on-secondary-container">
+                      {t('auth.signUpTab')}
+                    </Text>
+                  </Pressable>
+                </View>
               </>
             )}
           </NeonCard>

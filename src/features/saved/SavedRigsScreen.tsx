@@ -24,7 +24,8 @@ import { NeonCard } from '@/components/NeonCard';
 import { ScreenWrapper } from '@/components/ScreenWrapper';
 import { SpecBadge } from '@/components/SpecBadge';
 import { EmptyState } from '@/components/StateViews';
-import { formatPriceUsd, type SavedRigRecord } from '@/domain/hardware';
+import { useCurrencyFormatter } from '@/domain/currency';
+import { type SavedRigRecord } from '@/domain/hardware';
 import { confirmAction, shareText } from '@/services/platformActions';
 import { useRigStore } from '@/store/useRigStore';
 import { TABULAR_NUMS_STYLE } from '@/theme/tokens';
@@ -47,6 +48,7 @@ export function SavedRigsScreen() {
   const { t, i18n } = useTranslation();
   const router = useRouter();
   const colors = useThemeColors();
+  const { formatPrice } = useCurrencyFormatter();
 
   const savedRigs = useRigStore((s) => s.savedRigs);
   const loadSavedRig = useRigStore((s) => s.loadSavedRig);
@@ -65,11 +67,11 @@ export function SavedRigsScreen() {
     async (rig: SavedRigRecord) => {
       const lines = [
         `${t('saved.shareTitle')} — ${rig.name}`,
-        `Power: ${rig.estimatedWattage}W | Est. Total: ${formatPriceUsd(rig.totalPriceUsd, t('common.na'))}`,
+        `Power: ${rig.estimatedWattage}W | Est. Total: ${formatPrice(rig.totalPriceUsd)}`,
         '--------------------------------',
         ...rig.partMetadataSnapshot.map(
           (part) =>
-            `• [${part.category.toUpperCase()}] ${part.brand} ${part.name} (${part.summarySpec}) — ${formatPriceUsd(part.priceUsd, t('common.na'))}`
+            `• [${part.category.toUpperCase()}] ${part.brand} ${part.name} (${part.summarySpec}) — ${formatPrice(part.priceUsd)}`
         ),
       ];
 
@@ -82,7 +84,7 @@ export function SavedRigsScreen() {
         setTimeout(() => setCopiedRigId((prev) => (prev === rig.id ? null : prev)), 1800);
       }
     },
-    [t]
+    [t, formatPrice]
   );
 
   const handleDelete = useCallback(
@@ -181,7 +183,7 @@ export function SavedRigsScreen() {
                       style={TABULAR_NUMS_STYLE}
                       className="font-mono text-mono-sm text-on-surface-variant"
                     >
-                      {formatPriceUsd(rig.totalPriceUsd, t('common.na'))}
+                      {formatPrice(rig.totalPriceUsd)}
                     </Text>
                   </View>
                 </View>

@@ -160,12 +160,17 @@ export interface HardwareSpecSection {
 
 export type BetterDirection = 'HIGHER' | 'LOWER' | 'NEUTRAL';
 
+export interface ComparisonFormatContext {
+  language?: string;
+  usdToBrlRate?: number;
+}
+
 export interface ComparisonMetricDefinition<T extends HardwareComponent = HardwareComponent> {
   key: string;
   labelKey: string;
   betterDirection: BetterDirection;
   getNumericValue: (item: T) => number | null;
-  formatValue: (item: T) => string;
+  formatValue: (item: T, ctx?: ComparisonFormatContext) => string;
 }
 
 export interface RigBuildSlots {

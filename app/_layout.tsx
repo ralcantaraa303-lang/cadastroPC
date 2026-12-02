@@ -24,6 +24,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { fetchLiveUsdToBrlRate } from '@/domain/currency';
 import { subscribeToAuthState } from '@/services/authService';
 import { useAuthStore } from '@/store/useAuthStore';
 import { usePreferencesStore } from '@/store/usePreferencesStore';
@@ -74,6 +75,11 @@ export default function RootLayout() {
     const unsubscribe = subscribeToAuthState((nextUser) => {
       useAuthStore.getState().setSessionUser(nextUser);
     });
+    void fetchLiveUsdToBrlRate().then((rate) => {
+      if (rate) {
+        usePreferencesStore.getState().setUsdToBrlRate(rate);
+      }
+    });
     return unsubscribe;
   }, []);
 
@@ -118,10 +124,17 @@ export default function RootLayout() {
                 }}
               />
               <Stack.Screen
-                name="auth"
+                name="login"
                 options={{
                   headerShown: false,
-                  presentation: 'modal',
+                  presentation: 'card',
+                }}
+              />
+              <Stack.Screen
+                name="register"
+                options={{
+                  headerShown: false,
+                  presentation: 'card',
                 }}
               />
               <Stack.Screen

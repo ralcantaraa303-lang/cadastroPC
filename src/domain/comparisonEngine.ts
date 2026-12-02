@@ -1,8 +1,9 @@
+import { formatCurrencyPrice } from './currency';
 import {
   formatCapacityGb,
-  formatPriceUsd,
   type BetterDirection,
   type Case,
+  type ComparisonFormatContext,
   type ComparisonMetricDefinition,
   type CPU,
   type CPUCooler,
@@ -18,6 +19,8 @@ import {
 const posOrNull = (n: number): number | null => (Number.isFinite(n) && n > 0 ? n : null);
 const fmtOrNa = (n: number, suffix: string, decimals = 0): string =>
   Number.isFinite(n) && n > 0 ? `${decimals > 0 ? n.toFixed(decimals) : Math.round(n)}${suffix}` : 'N/A';
+const fmtPrice = (priceUsd: number, ctx?: ComparisonFormatContext): string =>
+  formatCurrencyPrice(priceUsd, ctx?.language ?? 'en', undefined, ctx?.usdToBrlRate);
 
 export interface EvaluatedComparisonRow {
   key: string;
@@ -86,7 +89,7 @@ const GPU_METRICS: ComparisonMetricDefinition<GPU>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -145,7 +148,7 @@ const CPU_METRICS: ComparisonMetricDefinition<CPU>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -190,7 +193,7 @@ const RAM_METRICS: ComparisonMetricDefinition<RAM>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -249,7 +252,7 @@ const MOBO_METRICS: ComparisonMetricDefinition<Motherboard>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -294,7 +297,7 @@ const STORAGE_METRICS: ComparisonMetricDefinition<Storage>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -339,7 +342,7 @@ const PSU_METRICS: ComparisonMetricDefinition<PSU>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -377,7 +380,7 @@ const COOLER_METRICS: ComparisonMetricDefinition<CPUCooler>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -415,7 +418,7 @@ const CASE_METRICS: ComparisonMetricDefinition<Case>[] = [
     labelKey: 'compare.metrics.msrp',
     betterDirection: 'LOWER',
     getNumericValue: (i) => posOrNull(i.priceUsd),
-    formatValue: (i) => formatPriceUsd(i.priceUsd),
+    formatValue: (i, ctx) => fmtPrice(i.priceUsd, ctx),
   },
 ];
 
@@ -443,7 +446,8 @@ function getMetricDefinitions(category: HardwareCategory): ComparisonMetricDefin
 export function buildComparisonMatrix(
   category: HardwareCategory,
   items: HardwareComponent[],
-  differencesOnly: boolean
+  differencesOnly: boolean,
+  formatContext?: ComparisonFormatContext
 ): EvaluatedComparisonRow[] {
   if (items.length === 0) return [];
   const definitions = getMetricDefinitions(category);
@@ -451,7 +455,7 @@ export function buildComparisonMatrix(
   const rows: EvaluatedComparisonRow[] = definitions.map((def) => {
     const rawEntries = items.map((item) => ({
       itemId: item.id,
-      formatted: def.formatValue(item),
+      formatted: def.formatValue(item, formatContext),
       numeric: def.getNumericValue(item),
     }));
 

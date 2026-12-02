@@ -29,9 +29,9 @@ import { NeonCard } from '@/components/NeonCard';
 import { ScreenWrapper } from '@/components/ScreenWrapper';
 import { SpecBadge } from '@/components/SpecBadge';
 import { EmptyState, ErrorState } from '@/components/StateViews';
+import { useCurrencyFormatter } from '@/domain/currency';
 import {
   ALL_HARDWARE_CATEGORIES,
-  formatPriceUsd,
   type HardwareCategory,
   type HardwareComponent,
 } from '@/domain/hardware';
@@ -67,10 +67,11 @@ const HardwareCatalogCard = React.memo(function HardwareCatalogCard({
 }: HardwareCardProps) {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const { formatPrice } = useCurrencyFormatter();
   const isInBuild = inBuildCount > 0;
   const isMultiSlot = item.category === 'ram' || item.category === 'storage';
 
-  const priceDisplay = formatPriceUsd(item.priceUsd, t('common.na'));
+  const priceDisplay = formatPrice(item.priceUsd);
 
   return (
     <NeonCard

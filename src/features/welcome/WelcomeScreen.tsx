@@ -146,9 +146,7 @@ export function WelcomeScreen() {
         className="px-4 pt-3 bg-surface border-t border-outline-variant gap-2.5"
       >
         <Pressable
-          onPress={() =>
-            router.push({ pathname: '/auth', params: { mode: 'signIn' } })
-          }
+          onPress={() => router.push('/login')}
           accessibilityRole="button"
           style={GLOW_STYLES.cyan}
           className="min-h-[52px] rounded-md bg-primary flex-row items-center justify-center gap-2 active:opacity-85"
@@ -160,9 +158,7 @@ export function WelcomeScreen() {
         </Pressable>
 
         <Pressable
-          onPress={() =>
-            router.push({ pathname: '/auth', params: { mode: 'signUp' } })
-          }
+          onPress={() => router.push('/register')}
           accessibilityRole="button"
           style={GLOW_STYLES.purple}
           className="min-h-[52px] rounded-md bg-secondary-container border border-secondary flex-row items-center justify-center gap-2 active:opacity-85"

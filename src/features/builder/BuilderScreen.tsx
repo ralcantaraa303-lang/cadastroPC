@@ -29,8 +29,8 @@ import { NeonCard } from '@/components/NeonCard';
 import { ScreenWrapper } from '@/components/ScreenWrapper';
 import { SpecBadge } from '@/components/SpecBadge';
 import { evaluateRigCompatibility } from '@/domain/compatibilityEngine';
+import { useCurrencyFormatter } from '@/domain/currency';
 import {
-  formatPriceUsd,
   type HardwareCategory,
   type HardwareComponent,
 } from '@/domain/hardware';
@@ -64,6 +64,7 @@ function SingleSlotCard({
 }: SingleSlotCardProps) {
   const { t } = useTranslation();
   const colors = useThemeColors();
+  const { formatPrice } = useCurrencyFormatter();
 
   if (!item) {
     return (
@@ -126,7 +127,7 @@ function SingleSlotCard({
                   style={TABULAR_NUMS_STYLE}
                   className="font-mono text-mono-sm text-on-surface-variant"
                 >
-                  {formatPriceUsd(item.priceUsd)}
+                  {formatPrice(item.priceUsd)}
                 </Text>
               ) : null}
             </View>
@@ -170,6 +171,7 @@ export function BuilderScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const colors = useThemeColors();
+  const { formatPrice, formatZero } = useCurrencyFormatter();
 
   const activeBuild = useRigStore((s) => s.activeBuild);
   const setPickerTargetCategory = useRigStore((s) => s.setPickerTargetCategory);
@@ -381,7 +383,7 @@ export function BuilderScreen() {
                 style={TABULAR_NUMS_STYLE}
                 className="font-mono text-mono-sm text-on-surface-variant"
               >
-                {totalPrice > 0 ? formatPriceUsd(totalPrice) : '$0'}
+                {totalPrice > 0 ? formatPrice(totalPrice) : formatZero()}
               </Text>
             </View>
           </View>

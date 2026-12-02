@@ -28,9 +28,9 @@ import { NeonCard } from '@/components/NeonCard';
 import { ScreenWrapper } from '@/components/ScreenWrapper';
 import { EmptyState, ErrorState } from '@/components/StateViews';
 import { buildComparisonMatrix } from '@/domain/comparisonEngine';
+import { useCurrencyFormatter } from '@/domain/currency';
 import {
   ALL_HARDWARE_CATEGORIES,
-  formatPriceUsd,
   type HardwareComponent,
 } from '@/domain/hardware';
 import { useHardwareCatalog } from '@/services/useHardwareCatalog';
@@ -47,6 +47,7 @@ export function CompareScreen() {
   const { t } = useTranslation();
   const router = useRouter();
   const colors = useThemeColors();
+  const { formatPrice, language, usdToBrlRate } = useCurrencyFormatter();
 
   const compareCategory = useRigStore((s) => s.compareCategory);
   const compareItems = useRigStore((s) => s.compareItems);
@@ -86,8 +87,12 @@ export function CompareScreen() {
   );
 
   const rows = useMemo(
-    () => buildComparisonMatrix(compareCategory, compareItems, differencesOnly),
-    [compareCategory, compareItems, differencesOnly]
+    () =>
+      buildComparisonMatrix(compareCategory, compareItems, differencesOnly, {
+        language,
+        usdToBrlRate,
+      }),
+    [compareCategory, compareItems, differencesOnly, language, usdToBrlRate]
   );
 
   const canAddMore = compareItems.length < 3;
@@ -326,7 +331,7 @@ export function CompareScreen() {
                         style={TABULAR_NUMS_STYLE}
                         className="font-mono text-mono-sm text-on-surface-variant"
                       >
-                        {formatPriceUsd(item.priceUsd, t('common.na'))}
+                        {formatPrice(item.priceUsd)}
                       </Text>
                     </View>
                   ))}
@@ -526,7 +531,7 @@ export function CompareScreen() {
                               className="font-mono text-mono-sm text-on-surface-variant"
                             >
                               {candidate.summarySpec} •{' '}
-                              {formatPriceUsd(candidate.priceUsd, t('common.na'))}
+                              {formatPrice(candidate.priceUsd)}
                             </Text>
                           </View>
                         </View>
